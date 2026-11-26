@@ -15,7 +15,7 @@
 // Soil-topARgraphy: uses the Vuforia built into Unity 2018.2 (enabled for Standalone in Player
 // Settings), which only has Windows, Android, iOS and UWP players, so this project can't build
 // Linux64 or WebGL. The Windows agent needs, in UNITY_INSTALLS:
-//   2018.2.21f1:88933597c842:vuforia-ar
+//   2018.2.21f1:a122f5dc316d:vuforia-ar
 def buildDir(String target, String buildType) {
   def projectPrefix = (env.PROJECT_DIR == '.') ? '' : "${env.PROJECT_DIR}/"
   return "${projectPrefix}Builds/${target}/${buildType}"
