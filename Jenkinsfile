@@ -15,7 +15,10 @@
 // Soil-topARgraphy: uses the Vuforia built into Unity 2018.2 (enabled for Standalone in Player
 // Settings), which only has Windows, Android, iOS and UWP players, so this project can't build
 // Linux64 or WebGL. The Windows agent needs, in UNITY_INSTALLS:
-//   2018.2.21f1:a122f5dc316d:vuforia-ar
+//   2018.2.21f1:a122f5dc316d:vuforia-ar,android
+// Android also needs an Android SDK (platform and build-tools for API 24 to 28) and JDK 8 on
+// the Windows agent, with ANDROID_SDK_ROOT and JAVA_HOME set. The agent image has neither the
+// android module nor the SDK yet, so the Android cell fails until jenkins-images adds them.
 def buildDir(String target, String buildType) {
   def projectPrefix = (env.PROJECT_DIR == '.') ? '' : "${env.PROJECT_DIR}/"
   return "${projectPrefix}Builds/${target}/${buildType}"
@@ -74,9 +77,12 @@ pipeline {
       matrix {
         axes {
           axis {
-            // Unity -buildTarget names supported by CommandLineBuild.cs
+            // Unity -buildTarget names.
+            // Win64 builds the webcam preview; Android builds the phone app people install.
+            // The Android cell needs the android module and an Android SDK and JDK 8 on
+            // the agent, which the agent image doesn't have yet (see the header).
             name 'TARGET'
-            values 'Win64'
+            values 'Win64', 'Android'
           }
           axis {
             // Add 'Development' to also build development players
